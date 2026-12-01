@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@graphql-codegen/cli": "^7.4.6",
+    "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/typescript": "^6.1.2",
     "@graphql-codegen/typescript-operations": "^6.2.0",
     "@tanstack/react-query-devtools": "^5.105.0",
