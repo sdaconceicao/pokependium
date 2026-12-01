@@ -42,7 +42,7 @@
     "@biomejs/biome": "catalog:",
     "@graphql-codegen/cli": "^7.4.6",
     "@graphql-codegen/typescript": "^6.1.2",
-    "@graphql-codegen/typescript-operations": "^6.2.0",
+    "@graphql-codegen/typescript-operations": "^7.0.3",
     "@tanstack/react-query-devtools": "^5.105.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
