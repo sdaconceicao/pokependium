@@ -112,11 +112,7 @@ export const ComponentName = () => (
 import clsx from "clsx";
 import css from "./ComponentName.module.css";
 
-export const ComponentName = ({
-  isActive,
-  variant,
-  className,
-}: ComponentNameProps) => {
+export const ComponentName = ({ isActive, variant, className }: ComponentNameProps) => {
   return (
     <div
       className={clsx(
@@ -126,7 +122,7 @@ export const ComponentName = ({
           [css.primary]: variant === "primary",
           [css.secondary]: variant === "secondary",
         },
-        className
+        className,
       )}
     >
       Content
@@ -154,7 +150,7 @@ export const Button = ({
           [css.disabled]: disabled,
           [css.loading]: loading,
         },
-        className
+        className,
       )}
       disabled={disabled}
     >
@@ -167,13 +163,7 @@ export const Button = ({
 ### Complex Class Logic
 
 ```tsx
-export const Card = ({
-  type,
-  status,
-  isSelected,
-  isHovered,
-  className,
-}: CardProps) => {
+export const Card = ({ type, status, isSelected, isHovered, className }: CardProps) => {
   const cardClasses = clsx(
     css.card,
     {
@@ -194,7 +184,7 @@ export const Card = ({
       // Interactive states
       [css.clickable]: onClick !== undefined,
     },
-    className
+    className,
   );
 
   return <div className={cardClasses}>{children}</div>;
@@ -204,11 +194,7 @@ export const Card = ({
 ### Array and Object Syntax
 
 ```tsx
-export const Navigation = ({
-  items,
-  currentPath,
-  className,
-}: NavigationProps) => {
+export const Navigation = ({ items, currentPath, className }: NavigationProps) => {
   return (
     <nav className={clsx(css.navigation, className)}>
       {items.map((item) => (
@@ -236,22 +222,18 @@ export const getComponentClasses = (
   baseClass: string,
   variants: Record<string, string>,
   modifiers: Record<string, boolean>,
-  additionalClasses?: string
+  additionalClasses?: string,
 ): string => {
   return clsx(baseClass, Object.values(variants), modifiers, additionalClasses);
 };
 
 // Usage in component
-export const ComponentName = ({
-  variant,
-  modifiers,
-  className,
-}: ComponentNameProps) => {
+export const ComponentName = ({ variant, modifiers, className }: ComponentNameProps) => {
   const componentClasses = getComponentClasses(
     css.componentName,
     { [css[variant]]: true },
     modifiers,
-    className
+    className,
   );
 
   return <div className={componentClasses}>{/* Content */}</div>;
@@ -401,10 +383,7 @@ export const ComponentName = ({ onSave }: { onSave: (data: Data) => void }) => {
 
   return (
     <form className={css.form} onSubmit={handleSubmit}>
-      <input
-        onChange={(e) => handleInputChange("name", e.target.value)}
-        className={css.input}
-      />
+      <input onChange={(e) => handleInputChange("name", e.target.value)} className={css.input} />
       <button type="submit" className={css.button}>
         Save
       </button>
@@ -462,9 +441,7 @@ describe("ComponentName", () => {
   });
 
   it("applies conditional classes correctly", () => {
-    render(
-      <ComponentName {...defaultProps} isActive={true} variant="primary" />
-    );
+    render(<ComponentName {...defaultProps} isActive={true} variant="primary" />);
 
     const container = screen.getByTestId("component-name");
     expect(container).toHaveClass("componentName", "active", "primary");
@@ -567,7 +544,7 @@ export const UserProfile: FunctionComponent<UserProfileProps> = ({
       [css.detailed]: variant === "detailed",
       [css.selected]: isSelected,
     },
-    className
+    className,
   );
 
   if (loading) return <div className={css.loading}>Loading...</div>;

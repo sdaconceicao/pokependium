@@ -28,10 +28,10 @@
     "tsc": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
   },
   "dependencies": {
-    "@apollo/datasource-rest": "^6.4.1",
+    "@apollo/datasource-rest": "^6.5.0",
     "@apollo/utils.keyvaluecache": "^4.0.0",
     "@parcel/watcher": "^2.6.0",
-    "graphql": "^17.0.2",
+    "graphql": "^17.2.0",
     "graphql-yoga": "^5.22.0"
   },
   "devDependencies": {

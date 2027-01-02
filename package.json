@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "pg": "^8.23.0"
+    "pg": "^8.23.1"
   },
   "repository": {
     "type": "git",
